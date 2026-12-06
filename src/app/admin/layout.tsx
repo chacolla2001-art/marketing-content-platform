@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/components/AuthProvider";
 import { useEffect } from "react";
+import Icono from "@/components/Icono";
 
 const links = [
   { href: "/admin", label: "Dashboard", icon: "📊" },
@@ -31,7 +32,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <h2 className="text-xs font-bold text-gray-400 uppercase mb-3 tracking-wider">Admin Panel</h2>
         {links.map((link) => (
           <Link key={link.href} href={link.href} className={`block px-3 py-2 rounded-lg text-sm transition ${pathname === link.href ? "bg-teal-600 text-white" : "text-gray-300 hover:bg-gray-800 hover:text-white"}`}>
-            {link.icon} {link.label}
+            <Icono e={link.icon} className="w-4 h-4 inline-block mr-2 -mt-0.5" />{link.label}
           </Link>
         ))}
       </aside>

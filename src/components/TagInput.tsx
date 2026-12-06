@@ -32,9 +32,9 @@ export default function TagInput({ value, onChange, placeholder = "Agregar tag..
 
   return (
     <div className="relative">
-      <div className="flex flex-wrap gap-1.5 p-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg min-h-[42px] focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-transparent">
+      <div className="flex flex-wrap gap-1.5 p-2 bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg min-h-[42px] focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-transparent">
         {value.map((tag, i) => (
-          <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-md text-xs font-medium">
+          <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 rounded-md text-xs font-medium">
             #{tag}
             <button type="button" onClick={() => removeTag(i)} className="hover:text-red-500 transition">×</button>
           </span>

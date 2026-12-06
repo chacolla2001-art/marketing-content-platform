@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icono from "@/components/Icono";
 
 interface MediaItem {
   _id: string;
@@ -31,12 +32,12 @@ export default function MediaGrid({ items, onSelect, onDelete }: { items: MediaI
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
         {items.map((item) => (
           <div key={item._id} onClick={() => { setSelected(item._id === selected ? null : item._id); onSelect?.(item); }}
-            className={`group relative bg-white dark:bg-gray-900 rounded-xl border-2 overflow-hidden cursor-pointer transition hover:shadow-lg ${selected === item._id ? "border-indigo-500 ring-2 ring-indigo-200 dark:ring-indigo-800" : "border-gray-200 dark:border-gray-800"}`}>
+            className={`group relative bg-white dark:bg-gray-900 rounded-xl border-2 overflow-hidden cursor-pointer transition hover:shadow-lg ${selected === item._id ? "border-brand-500 ring-2 ring-brand-200 dark:ring-brand-800" : "border-gray-200 dark:border-gray-800"}`}>
             <div className="aspect-square bg-gray-100 dark:bg-gray-800 flex items-center justify-center overflow-hidden">
               {item.type === "image" ? (
                 <img src={item.url} alt={item.alt || item.filename} className="w-full h-full object-cover" />
               ) : (
-                <span className="text-4xl">{typeIcons[item.type] || "📎"}</span>
+                <Icono e={typeIcons[item.type] || "📎"} className="w-9 h-9 inline-block" />
               )}
             </div>
             <div className="p-2">
@@ -44,8 +45,8 @@ export default function MediaGrid({ items, onSelect, onDelete }: { items: MediaI
               <p className="text-[10px] text-gray-400">{item.size ? formatBytes(item.size) : item.type}</p>
             </div>
             <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition flex gap-1">
-              <button onClick={(e) => { e.stopPropagation(); setPreview(item); }} className="p-1 bg-white dark:bg-gray-800 rounded-md shadow text-xs" title="Ver">👁️</button>
-              {onDelete && <button onClick={(e) => { e.stopPropagation(); onDelete(item._id); }} className="p-1 bg-white dark:bg-gray-800 rounded-md shadow text-xs" title="Eliminar">🗑️</button>}
+              <button onClick={(e) => { e.stopPropagation(); setPreview(item); }} className="p-1 bg-white dark:bg-gray-800 rounded-md shadow text-xs" title="Ver"><Icono e="👁️" className="w-3.5 h-3.5 inline-block p-1 bg-white dark:bg-gray-800 rounded-md shadow" /></button>
+              {onDelete && <button onClick={(e) => { e.stopPropagation(); onDelete(item._id); }} className="p-1 bg-white dark:bg-gray-800 rounded-md shadow text-xs" title="Eliminar"><Icono e="🗑️" className="w-3.5 h-3.5 inline-block p-1 bg-white dark:bg-gray-800 rounded-md shadow" /></button>}
             </div>
           </div>
         ))}
@@ -61,7 +62,7 @@ export default function MediaGrid({ items, onSelect, onDelete }: { items: MediaI
               <img src={preview.url} alt={preview.alt || preview.filename} className="max-h-[70vh] object-contain mx-auto" />
             ) : (
               <div className="p-12 text-center">
-                <span className="text-6xl block mb-4">{typeIcons[preview.type]}</span>
+                <Icono e={typeIcons[preview.type]} className="w-12 h-12 inline-block mb-4" />
                 <p className="text-lg font-medium text-gray-900 dark:text-white">{preview.filename}</p>
               </div>
             )}

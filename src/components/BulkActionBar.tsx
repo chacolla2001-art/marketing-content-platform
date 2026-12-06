@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icono from "@/components/Icono";
 
 interface BulkActionBarProps {
   selectedCount: number;
@@ -22,7 +23,7 @@ export default function BulkActionBar({ selectedCount, actions, onAction, onClea
           <button key={a.value}
             onClick={() => { if (a.destructive && !confirming) { setConfirming(a.value); setTimeout(() => setConfirming(null), 3000); } else { onAction(a.value); setConfirming(null); } }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${confirming === a.value ? "bg-red-600 hover:bg-red-700" : a.destructive ? "bg-gray-700 hover:bg-gray-600" : "bg-gray-700 hover:bg-gray-600"}`}>
-            <span>{a.icon}</span>
+            <Icono e={a.icon} className="w-4 h-4" />
             {confirming === a.value ? "¿Confirmar?" : a.label}
           </button>
         ))}

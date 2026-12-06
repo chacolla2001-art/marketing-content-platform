@@ -56,14 +56,14 @@ export default function SettingsPage() {
     finally { setSaving(false); }
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full" /></div>;
+  if (loading) return <div className="flex items-center justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full" /></div>;
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 animate-fade-in">
       <Breadcrumbs items={[{ label: "Ajustes" }]} />
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Ajustes</h1>
-        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Guardar Cambios"}</button>
+        <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Guardar Cambios"}</button>
       </div>
 
       {/* General */}
@@ -86,8 +86,8 @@ export default function SettingsPage() {
             </div>
           </div>
           <div className="flex gap-6">
-            <label className="flex items-center gap-2"><input type="checkbox" checked={form.allowComments} onChange={e => setForm({ ...form, allowComments: e.target.checked })} className="rounded border-gray-300 text-indigo-600" /><span className="text-sm text-gray-700 dark:text-gray-300">Permitir comentarios</span></label>
-            <label className="flex items-center gap-2"><input type="checkbox" checked={form.moderateComments} onChange={e => setForm({ ...form, moderateComments: e.target.checked })} className="rounded border-gray-300 text-indigo-600" /><span className="text-sm text-gray-700 dark:text-gray-300">Moderar comentarios</span></label>
+            <label className="flex items-center gap-2"><input type="checkbox" checked={form.allowComments} onChange={e => setForm({ ...form, allowComments: e.target.checked })} className="rounded border-gray-300 text-brand-600" /><span className="text-sm text-gray-700 dark:text-gray-300">Permitir comentarios</span></label>
+            <label className="flex items-center gap-2"><input type="checkbox" checked={form.moderateComments} onChange={e => setForm({ ...form, moderateComments: e.target.checked })} className="rounded border-gray-300 text-brand-600" /><span className="text-sm text-gray-700 dark:text-gray-300">Moderar comentarios</span></label>
           </div>
         </div>
       </section>

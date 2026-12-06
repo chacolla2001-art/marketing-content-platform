@@ -76,7 +76,7 @@ export default function GlobalSearch() {
         {query.length >= 2 && (
           <div className="max-h-80 overflow-y-auto p-2">
             {loading ? (
-              <div className="text-center py-8"><div className="animate-spin w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full mx-auto" /></div>
+              <div className="text-center py-8"><div className="animate-spin w-6 h-6 border-2 border-brand-500 border-t-transparent rounded-full mx-auto" /></div>
             ) : results.total === 0 ? (
               <p className="text-center text-gray-400 py-8 text-sm">Sin resultados para "{query}"</p>
             ) : (

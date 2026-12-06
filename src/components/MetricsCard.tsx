@@ -1,3 +1,4 @@
+import Icono from "@/components/Icono";
 interface MetricsCardProps {
   title: string;
   value: string | number;
@@ -8,12 +9,12 @@ interface MetricsCardProps {
 }
 
 const colorMap = {
-  indigo: "from-indigo-500 to-indigo-600",
+  indigo: "from-brand-500 to-brand-600",
   green: "from-green-500 to-green-600",
   blue: "from-blue-500 to-blue-600",
   orange: "from-orange-500 to-orange-600",
   red: "from-red-500 to-red-600",
-  violet: "from-violet-500 to-violet-600",
+  violet: "from-brand-500 to-brand-600",
 };
 
 export default function MetricsCard({ title, value, icon, change, subtitle, color = "indigo" }: MetricsCardProps) {
@@ -32,7 +33,7 @@ export default function MetricsCard({ title, value, icon, change, subtitle, colo
           {subtitle && <p className="text-xs text-gray-400 mt-1">{subtitle}</p>}
         </div>
         <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${colorMap[color]} flex items-center justify-center text-white text-lg`}>
-          {icon}
+          <Icono e={icon} className="w-5 h-5" />
         </div>
       </div>
     </div>

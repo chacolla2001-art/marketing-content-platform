@@ -27,7 +27,7 @@ export default function CampaignsPage() {
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Campañas</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">{campaigns.length} campañas</p>
         </div>
-        <Link href="/dashboard/campaigns/new" className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
+        <Link href="/dashboard/campaigns/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition text-sm font-medium">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
           Nueva Campaña
         </Link>
@@ -36,7 +36,7 @@ export default function CampaignsPage() {
       <div className="flex gap-2 flex-wrap">
         {statusFilters.map(s => (
           <button key={s} onClick={() => { setFilter(s); setLoading(true); }}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${filter === s ? "bg-indigo-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750"}`}>
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${filter === s ? "bg-brand-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750"}`}>
             {statusLabels[s]}
           </button>
         ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Icono from "@/components/Icono";
 
 interface Stats {
   totalPosts: number;
@@ -36,7 +37,7 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
         {kpis.map((kpi) => (
           <div key={kpi.label} className={`rounded-xl p-5 ${kpi.color}`}>
-            <div className="text-2xl mb-1">{kpi.icon}</div>
+            <Icono e={kpi.icon} className="w-6 h-6 mb-2" />
             <p className="text-3xl font-bold">{kpi.value}</p>
             <p className="text-sm opacity-70">{kpi.label}</p>
           </div>

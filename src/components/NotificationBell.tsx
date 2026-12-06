@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { useAuth } from "./AuthProvider";
+import Icono from "@/components/Icono";
 
 interface Notification {
   _id: string;
@@ -58,22 +59,22 @@ export default function NotificationBell() {
         <div className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 z-50 max-h-96 overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100 dark:border-gray-800">
             <h3 className="font-semibold text-sm text-gray-900 dark:text-white">Notificaciones</h3>
-            {unread > 0 && <button onClick={markAllRead} className="text-xs text-indigo-600 hover:text-indigo-800">Marcar todas</button>}
+            {unread > 0 && <button onClick={markAllRead} className="text-xs text-brand-600 hover:text-brand-800">Marcar todas</button>}
           </div>
           <div className="overflow-y-auto max-h-72">
             {notifications.length === 0 ? (
               <p className="text-center text-gray-400 py-8 text-sm">Sin notificaciones</p>
             ) : (
               notifications.slice(0, 15).map((n) => (
-                <div key={n._id} onClick={() => { markRead(n._id); setOpen(false); }} className={`px-4 py-3 border-b border-gray-50 dark:border-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition ${!n.read ? "bg-indigo-50/50 dark:bg-indigo-900/20" : ""}`}>
+                <div key={n._id} onClick={() => { markRead(n._id); setOpen(false); }} className={`px-4 py-3 border-b border-gray-50 dark:border-gray-800 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition ${!n.read ? "bg-brand-50/50 dark:bg-brand-900/20" : ""}`}>
                   <div className="flex items-start gap-2">
-                    <span className="text-sm mt-0.5">{typeIcons[n.type] || "📌"}</span>
+                    <Icono e={typeIcons[n.type] || "📌"} className="w-4 h-4 inline-block mt-0.5" />
                     <div className="flex-1 min-w-0">
                       <p className={`text-sm ${!n.read ? "font-semibold text-gray-900 dark:text-white" : "text-gray-600 dark:text-gray-400"}`}>{n.title}</p>
                       <p className="text-xs text-gray-500 dark:text-gray-500 truncate">{n.message}</p>
                       <p className="text-[10px] text-gray-400 mt-1">{new Date(n.createdAt).toLocaleDateString("es", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
                     </div>
-                    {!n.read && <span className="w-2 h-2 bg-indigo-500 rounded-full mt-2 shrink-0" />}
+                    {!n.read && <span className="w-2 h-2 bg-brand-500 rounded-full mt-2 shrink-0" />}
                   </div>
                 </div>
               ))

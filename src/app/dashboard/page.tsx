@@ -5,6 +5,7 @@ import MetricsCard from "@/components/MetricsCard";
 import StatusBadge from "@/components/StatusBadge";
 import ActivityTimeline from "@/components/ActivityTimeline";
 import { CardSkeleton } from "@/components/LoadingSkeleton";
+import Icono from "@/components/Icono";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState<any>(null);
@@ -36,7 +37,7 @@ export default function DashboardPage() {
           <p className="text-sm text-gray-500 dark:text-gray-400">Resumen general de tu plataforma</p>
         </div>
         <div className="flex gap-2">
-          <Link href="/dashboard/new" className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
+          <Link href="/dashboard/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition text-sm font-medium">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
             Nuevo Post
           </Link>
@@ -56,7 +57,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-2 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800">
           <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 dark:border-gray-800">
             <h2 className="font-semibold text-gray-900 dark:text-white">Posts Recientes</h2>
-            <Link href="/dashboard/new" className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">Ver todos →</Link>
+            <Link href="/dashboard/new" className="text-sm text-brand-600 dark:text-brand-400 hover:underline">Ver todos →</Link>
           </div>
           <div className="divide-y divide-gray-100 dark:divide-gray-800">
             {posts.length === 0 ? (
@@ -66,7 +67,7 @@ export default function DashboardPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{post.title}</p>
-                    {post.featured && <span className="text-yellow-500 text-xs">⭐</span>}
+                    {post.featured && <span className="text-yellow-500 text-xs"><Icono e="⭐" className="w-3.5 h-3.5 inline-block text-yellow-500" /></span>}
                   </div>
                   <p className="text-xs text-gray-400">{post.category} · {new Date(post.createdAt).toLocaleDateString("es-BO", { day: "numeric", month: "short" })}</p>
                 </div>
@@ -102,10 +103,10 @@ export default function DashboardPage() {
           { href: "/dashboard/media", icon: "🖼️", label: "Media", desc: `${stats?.totalMedia || 0} archivos` },
           { href: "/dashboard/analytics", icon: "📊", label: "Analíticas", desc: "Ver métricas" },
         ].map((item) => (
-          <Link key={item.href} href={item.href} className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition group">
-            <span className="text-2xl">{item.icon}</span>
+          <Link key={item.href} href={item.href} className="flex items-center gap-3 p-4 bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 transition group">
+            <Icono e={item.icon} className="w-6 h-6 inline-block" />
             <div>
-              <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">{item.label}</p>
+              <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">{item.label}</p>
               <p className="text-xs text-gray-400">{item.desc}</p>
             </div>
           </Link>

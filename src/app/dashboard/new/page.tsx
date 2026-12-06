@@ -62,18 +62,18 @@ export default function NewPostPage() {
         <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6 space-y-5">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Título</label>
-            <input name="title" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" placeholder="Título de la publicación" />
+            <input name="title" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" placeholder="Título de la publicación" />
           </div>
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Extracto</label>
-            <input name="excerpt" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" placeholder="Breve descripción del artículo" />
+            <input name="excerpt" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" placeholder="Breve descripción del artículo" />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Categoría</label>
-              <select name="category" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none">
+              <select name="category" required className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none">
                 <option value="">Seleccionar</option>
                 <option value="Marketing">Marketing</option>
                 <option value="Redes Sociales">Redes Sociales</option>
@@ -87,7 +87,7 @@ export default function NewPostPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Estado</label>
-              <select name="status" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none">
+              <select name="status" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none">
                 <option value="draft">Borrador</option>
                 <option value="published">Publicado</option>
                 <option value="scheduled">Programado</option>
@@ -99,7 +99,7 @@ export default function NewPostPage() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Prioridad</label>
-              <select value={priority} onChange={e => setPriority(e.target.value)} className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none">
+              <select value={priority} onChange={e => setPriority(e.target.value)} className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none">
                 <option value="low">Baja</option>
                 <option value="medium">Media</option>
                 <option value="high">Alta</option>
@@ -108,7 +108,7 @@ export default function NewPostPage() {
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Publicar el</label>
-              <input name="publishAt" type="datetime-local" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" />
+              <input name="publishAt" type="datetime-local" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" />
             </div>
           </div>
 
@@ -119,12 +119,12 @@ export default function NewPostPage() {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">URL de Imagen de Portada</label>
-            <input name="coverImage" type="url" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none" placeholder="https://res.cloudinary.com/..." />
+            <input name="coverImage" type="url" className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none" placeholder="https://res.cloudinary.com/..." />
           </div>
 
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)} className="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">⭐ Marcar como destacado</span>
+            <input type="checkbox" checked={featured} onChange={e => setFeatured(e.target.checked)} className="rounded border-gray-300 text-brand-600 focus:ring-brand-500" />
+            <span className="text-sm text-gray-700 dark:text-gray-300">Marcar como destacado</span>
           </label>
         </div>
 
@@ -132,14 +132,14 @@ export default function NewPostPage() {
         <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contenido</label>
           <MarkdownPreview content={content} />
-          <textarea value={content} onChange={e => setContent(e.target.value)} required rows={14} className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none resize-y font-mono" placeholder="Escribe el contenido de tu publicación aquí..." />
+          <textarea value={content} onChange={e => setContent(e.target.value)} required rows={14} className="w-full border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none resize-y font-mono" placeholder="Escribe el contenido de tu publicación aquí..." />
         </div>
 
         {/* SEO */}
         <SEOPanel value={seo} onChange={setSeo} />
 
         <div className="flex gap-3 pt-2">
-          <button type="submit" disabled={saving} className="bg-indigo-600 text-white px-6 py-2.5 rounded-lg hover:bg-indigo-700 transition text-sm font-medium disabled:opacity-50">
+          <button type="submit" disabled={saving} className="bg-brand-600 text-white px-6 py-2.5 rounded-lg hover:bg-brand-700 transition text-sm font-medium disabled:opacity-50">
             {saving ? "Guardando..." : "Crear Publicación"}
           </button>
           <button type="button" onClick={() => router.push("/dashboard")} className="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 px-6 py-2.5 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm">Cancelar</button>

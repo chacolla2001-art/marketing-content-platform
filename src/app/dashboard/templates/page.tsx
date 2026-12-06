@@ -27,7 +27,7 @@ export default function TemplatesPage() {
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Plantillas</h1>
           <p className="text-sm text-gray-500 dark:text-gray-400">{templates.length} plantillas</p>
         </div>
-        <Link href="/dashboard/templates/new" className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition text-sm font-medium">
+        <Link href="/dashboard/templates/new" className="flex items-center gap-2 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition text-sm font-medium">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
           Nueva Plantilla
         </Link>
@@ -36,7 +36,7 @@ export default function TemplatesPage() {
       <div className="flex gap-2">
         {types.map(t => (
           <button key={t} onClick={() => { setTypeFilter(t); setLoading(true); }}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${typeFilter === t ? "bg-indigo-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750"}`}>
+            className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${typeFilter === t ? "bg-brand-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-750"}`}>
             {typeLabels[t]}
           </button>
         ))}

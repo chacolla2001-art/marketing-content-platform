@@ -39,7 +39,7 @@ export default function DateRangePicker({ value, onChange }: { value: DateRange;
           <div className="absolute right-0 mt-1 z-50 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl p-4 w-72">
             <div className="flex flex-wrap gap-2 mb-4">
               {presets.map((p) => (
-                <button key={p.label} onClick={() => applyPreset(p.days)} className="px-3 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-900/30 dark:hover:text-indigo-400 transition">
+                <button key={p.label} onClick={() => applyPreset(p.days)} className="px-3 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-brand-900/30 dark:hover:text-brand-400 transition">
                   {p.label}
                 </button>
               ))}

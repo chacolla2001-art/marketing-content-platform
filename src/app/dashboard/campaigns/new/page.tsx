@@ -94,7 +94,7 @@ export default function NewCampaignPage() {
           </ul>
         </div>
         <div className="flex gap-3 pt-2">
-          <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Crear Campaña"}</button>
+          <button type="submit" disabled={saving} className="flex-1 px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Crear Campaña"}</button>
           <button type="button" onClick={() => router.back()} className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-sm">Cancelar</button>
         </div>
       </form>

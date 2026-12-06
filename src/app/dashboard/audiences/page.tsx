@@ -41,7 +41,7 @@ export default function AudiencesPage() {
               {a.description && <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 line-clamp-2">{a.description}</p>}
               <div className="flex items-center justify-between">
                 <span className="text-sm font-medium text-gray-900 dark:text-white">{a.contactCount || 0} contactos</span>
-                <div className="flex flex-wrap gap-1">{(a.tags || []).slice(0, 2).map((t: string) => <span key={t} className="text-[10px] bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded">#{t}</span>)}</div>
+                <div className="flex flex-wrap gap-1">{(a.tags || []).slice(0, 2).map((t: string) => <span key={t} className="text-[10px] bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 px-1.5 py-0.5 rounded">#{t}</span>)}</div>
               </div>
             </div>
           ))}

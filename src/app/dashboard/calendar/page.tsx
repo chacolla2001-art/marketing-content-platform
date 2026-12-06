@@ -76,8 +76,8 @@ export default function CalendarPage() {
               const dayPosts = getPostsForDay(day);
               const isToday = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}` === todayStr;
               return (
-                <div key={day} className={`min-h-[100px] border-b border-r border-gray-100 dark:border-gray-800 p-1.5 ${isToday ? "bg-indigo-50 dark:bg-indigo-900/10" : "hover:bg-gray-50 dark:hover:bg-gray-800/30"} transition`}>
-                  <span className={`inline-flex items-center justify-center w-6 h-6 text-xs font-medium rounded-full ${isToday ? "bg-indigo-600 text-white" : "text-gray-700 dark:text-gray-300"}`}>{day}</span>
+                <div key={day} className={`min-h-[100px] border-b border-r border-gray-100 dark:border-gray-800 p-1.5 ${isToday ? "bg-brand-50 dark:bg-brand-900/10" : "hover:bg-gray-50 dark:hover:bg-gray-800/30"} transition`}>
+                  <span className={`inline-flex items-center justify-center w-6 h-6 text-xs font-medium rounded-full ${isToday ? "bg-brand-600 text-white" : "text-gray-700 dark:text-gray-300"}`}>{day}</span>
                   <div className="mt-1 space-y-0.5">
                     {dayPosts.slice(0, 3).map(p => (
                       <div key={p._id} className={`text-[10px] px-1 py-0.5 rounded truncate ${p.status === "published" ? "bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400" : p.status === "scheduled" ? "bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400" : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400"}`}>

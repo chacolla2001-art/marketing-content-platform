@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Icono from "@/components/Icono";
 
 interface SEOPanelProps {
   value: { metaTitle?: string; metaDescription?: string; keywords?: string[]; ogImage?: string; canonical?: string };
@@ -15,7 +16,7 @@ export default function SEOPanel({ value, onChange }: SEOPanelProps) {
     <div className="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
       <button type="button" onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-750 transition">
         <div className="flex items-center gap-2">
-          <span>🔍</span>
+          <span><Icono e="🔍" className="w-4 h-4 inline-block" /></span>
           <span className="text-sm font-medium text-gray-900 dark:text-white">SEO</span>
           {value.metaTitle && <span className="w-2 h-2 bg-green-500 rounded-full" />}
         </div>

@@ -1,3 +1,4 @@
+import Icono from "@/components/Icono";
 const actionLabels: Record<string, string> = {
   create: "creó", update: "actualizó", delete: "eliminó", publish: "publicó",
   archive: "archivó", login: "inició sesión", upload: "subió", comment: "comentó",
@@ -20,8 +21,8 @@ export default function ActivityTimeline({ activities }: { activities: ActivityI
       {activities.map((a, i) => (
         <div key={a._id} className="flex gap-3 relative">
           {i < activities.length - 1 && <div className="absolute left-[15px] top-8 bottom-0 w-px bg-gray-200 dark:bg-gray-700" />}
-          <div className="w-8 h-8 rounded-full bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center flex-shrink-0 mt-0.5 z-10">
-            <span className="text-xs">{a.entityType === "post" ? "📝" : a.entityType === "campaign" ? "📣" : a.entityType === "user" ? "👤" : "📎"}</span>
+          <div className="w-8 h-8 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center flex-shrink-0 mt-0.5 z-10">
+            <Icono e={a.entityType === "post" ? "📝" : a.entityType === "campaign" ? "📣" : a.entityType === "user" ? "👤" : "📎"} className="w-3.5 h-3.5 inline-block" />
           </div>
           <div className="flex-1 pb-4">
             <p className="text-sm text-gray-900 dark:text-white">

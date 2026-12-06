@@ -1,5 +1,6 @@
 import StatusBadge from "./StatusBadge";
 import Link from "next/link";
+import Icono from "@/components/Icono";
 
 interface CampaignData {
   _id: string;
@@ -22,12 +23,12 @@ export default function CampaignCard({ campaign }: { campaign: CampaignData }) {
   const pct = budget > 0 ? Math.min(100, Math.round((spent / budget) * 100)) : 0;
 
   return (
-    <Link href={`/dashboard/campaigns/${campaign._id}`} className="block bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition group">
+    <Link href={`/dashboard/campaigns/${campaign._id}`} className="block bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-5 hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 transition group">
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2">
-          <span className="text-xl">{typeIcons[campaign.type] || "📣"}</span>
+          <Icono e={typeIcons[campaign.type] || "📣"} className="w-5 h-5 inline-block" />
           <div>
-            <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">{campaign.name}</h3>
+            <h3 className="font-semibold text-gray-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">{campaign.name}</h3>
             <p className="text-xs text-gray-400 capitalize">{campaign.type} · {campaign.channel || "General"}</p>
           </div>
         </div>
@@ -40,7 +41,7 @@ export default function CampaignCard({ campaign }: { campaign: CampaignData }) {
             <span>{spent.toLocaleString()} / {budget.toLocaleString()} BOB</span>
           </div>
           <div className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-            <div className={`h-full rounded-full transition-all ${pct > 90 ? "bg-red-500" : pct > 70 ? "bg-orange-500" : "bg-indigo-500"}`} style={{ width: `${pct}%` }} />
+            <div className={`h-full rounded-full transition-all ${pct > 90 ? "bg-red-500" : pct > 70 ? "bg-orange-500" : "bg-brand-500"}`} style={{ width: `${pct}%` }} />
           </div>
         </div>
       )}

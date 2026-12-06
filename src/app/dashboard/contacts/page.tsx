@@ -37,7 +37,7 @@ export default function ContactsPage() {
         <div className="flex gap-2">
           {["all", "subscribed", "unsubscribed", "bounced"].map(s => (
             <button key={s} onClick={() => { setStatusFilter(s); setLoading(true); }}
-              className={`px-3 py-2 rounded-lg text-sm font-medium transition ${statusFilter === s ? "bg-indigo-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700"}`}>
+              className={`px-3 py-2 rounded-lg text-sm font-medium transition ${statusFilter === s ? "bg-brand-600 text-white" : "bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700"}`}>
               {s === "all" ? "Todos" : s === "subscribed" ? "Suscritos" : s === "unsubscribed" ? "Desuscritos" : "Rebotados"}
             </button>
           ))}

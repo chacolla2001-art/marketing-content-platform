@@ -31,13 +31,13 @@ export default function ProfilePage() {
       {/* Avatar + Info */}
       <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 p-6">
         <div className="flex items-center gap-4 mb-6">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white text-2xl font-bold">
+          <div className="w-16 h-16 rounded-full bg-brand-500 flex items-center justify-center text-white text-2xl font-bold">
             {(user?.name || "U").charAt(0).toUpperCase()}
           </div>
           <div>
             <p className="text-lg font-semibold text-gray-900 dark:text-white">{user?.name}</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
-            <span className="text-xs bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 px-2 py-0.5 rounded-full capitalize">{user?.role}</span>
+            <span className="text-xs bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 px-2 py-0.5 rounded-full capitalize">{user?.role}</span>
           </div>
         </div>
         <div className="space-y-4">
@@ -74,7 +74,7 @@ export default function ProfilePage() {
                 <p className="text-xs text-gray-400">{item.desc}</p>
               </div>
               <button type="button" onClick={() => setForm({ ...form, [item.key]: !(form as any)[item.key] })}
-                className={`relative w-10 h-5 rounded-full transition ${(form as any)[item.key] ? "bg-indigo-600" : "bg-gray-300 dark:bg-gray-600"}`}>
+                className={`relative w-10 h-5 rounded-full transition ${(form as any)[item.key] ? "bg-brand-600" : "bg-gray-300 dark:bg-gray-600"}`}>
                 <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-transform ${(form as any)[item.key] ? "translate-x-5" : "translate-x-0.5"}`} />
               </button>
             </label>
@@ -83,7 +83,7 @@ export default function ProfilePage() {
       </div>
 
       <div className="flex justify-end">
-        <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Guardar Perfil"}</button>
+        <button onClick={handleSave} disabled={saving} className="px-6 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 disabled:opacity-50 transition text-sm font-medium">{saving ? "Guardando..." : "Guardar Perfil"}</button>
       </div>
     </div>
   );

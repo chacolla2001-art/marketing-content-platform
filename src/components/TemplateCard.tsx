@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Icono from "@/components/Icono";
 
 interface TemplateData {
   _id: string;
@@ -14,21 +15,21 @@ interface TemplateData {
 }
 
 const typeIcons: Record<string, string> = { post: "📝", email: "📧", social: "📱", landing: "🌐" };
-const typeColors: Record<string, string> = { post: "bg-blue-50 dark:bg-blue-900/20", email: "bg-green-50 dark:bg-green-900/20", social: "bg-purple-50 dark:bg-purple-900/20", landing: "bg-orange-50 dark:bg-orange-900/20" };
+const typeColors: Record<string, string> = { post: "bg-blue-50 dark:bg-blue-900/20", email: "bg-green-50 dark:bg-green-900/20", social: "bg-brand-50 dark:bg-brand-900/20", landing: "bg-orange-50 dark:bg-orange-900/20" };
 
 export default function TemplateCard({ template, onUse }: { template: TemplateData; onUse?: (t: TemplateData) => void }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition group">
+    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg hover:border-brand-300 dark:hover:border-brand-700 transition group">
       <div className={`h-32 flex items-center justify-center ${typeColors[template.type] || "bg-gray-50 dark:bg-gray-800"}`}>
         {template.thumbnail ? (
           <img src={template.thumbnail} alt={template.name} className="w-full h-full object-cover" />
         ) : (
-          <span className="text-5xl opacity-50">{typeIcons[template.type] || "📋"}</span>
+          <Icono e={typeIcons[template.type] || "📋"} className="w-11 h-11 inline-block opacity-50" />
         )}
       </div>
       <div className="p-4">
         <div className="flex items-start justify-between mb-1">
-          <h3 className="font-semibold text-gray-900 dark:text-white text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition truncate">{template.name}</h3>
+          <h3 className="font-semibold text-gray-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-400 transition truncate">{template.name}</h3>
           {template.isPublic && <span className="text-[10px] bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-1.5 py-0.5 rounded-full">Público</span>}
         </div>
         {template.description && <p className="text-xs text-gray-500 dark:text-gray-400 line-clamp-2 mb-2">{template.description}</p>}
@@ -40,7 +41,7 @@ export default function TemplateCard({ template, onUse }: { template: TemplateDa
             )}
           </div>
           {onUse && (
-            <button onClick={() => onUse(template)} className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition">Usar →</button>
+            <button onClick={() => onUse(template)} className="text-xs font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition">Usar →</button>
           )}
         </div>
         {template.variables && template.variables.length > 0 && (

@@ -40,7 +40,7 @@ export default function CampaignDetailPage() {
     } catch { toast.error("Error al eliminar"); }
   }
 
-  if (!campaign) return <div className="flex items-center justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full" /></div>;
+  if (!campaign) return <div className="flex items-center justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full" /></div>;
 
   const m = campaign.metrics || {};
 
@@ -55,12 +55,12 @@ export default function CampaignDetailPage() {
         <div className="flex gap-2">
           {editing ? (
             <>
-              <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 transition">{saving ? "Guardando..." : "Guardar"}</button>
+              <button onClick={handleSave} disabled={saving} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 disabled:opacity-50 transition">{saving ? "Guardando..." : "Guardar"}</button>
               <button onClick={() => { setEditing(false); setForm(campaign); }} className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition">Cancelar</button>
             </>
           ) : (
             <>
-              <button onClick={() => setEditing(true)} className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition">Editar</button>
+              <button onClick={() => setEditing(true)} className="px-4 py-2 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700 transition">Editar</button>
               <button onClick={() => setShowDelete(true)} className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/40 transition">Eliminar</button>
             </>
           )}
@@ -83,7 +83,7 @@ export default function CampaignDetailPage() {
             <span className="text-sm text-gray-500">{(campaign.spent || 0).toLocaleString()} / {campaign.budget.toLocaleString()} BOB</span>
           </div>
           <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all" style={{ width: `${Math.min(100, ((campaign.spent || 0) / campaign.budget) * 100)}%` }} />
+            <div className="h-full bg-brand-500 rounded-full transition-all" style={{ width: `${Math.min(100, ((campaign.spent || 0) / campaign.budget) * 100)}%` }} />
           </div>
         </div>
       )}
@@ -112,7 +112,7 @@ export default function CampaignDetailPage() {
               </div>
             )}
             {campaign.tags?.length > 0 && (
-              <div className="flex flex-wrap gap-1">{campaign.tags.map((t: string) => <span key={t} className="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400 rounded-full text-xs">#{t}</span>)}</div>
+              <div className="flex flex-wrap gap-1">{campaign.tags.map((t: string) => <span key={t} className="px-2 py-0.5 bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-400 rounded-full text-xs">#{t}</span>)}</div>
             )}
           </div>
         )}

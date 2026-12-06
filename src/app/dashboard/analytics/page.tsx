@@ -54,7 +54,7 @@ export default function AnalyticsPage() {
                 <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">{item._id}</span>
                 <div className="flex items-center gap-3">
                   <div className="w-32 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <div className="h-full bg-indigo-500 rounded-full" style={{ width: `${Math.min(100, (item.count / (o.totalPosts || 1)) * 100)}%` }} />
+                    <div className="h-full bg-brand-500 rounded-full" style={{ width: `${Math.min(100, (item.count / (o.totalPosts || 1)) * 100)}%` }} />
                   </div>
                   <span className="text-sm font-medium text-gray-900 dark:text-white w-8 text-right">{item.count}</span>
                 </div>
