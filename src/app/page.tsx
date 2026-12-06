@@ -1,4 +1,6 @@
 import Link from "next/link";
+import dbConnect from "@/lib/mongodb";
+import PostModel from "@/models/Post";
 
 interface Post {
   _id: string;
@@ -14,16 +16,20 @@ interface Post {
   createdAt: string;
 }
 
+// Lee la base de datos directamente (antes se llamaba a sí misma por HTTP con VERCEL_URL, que en producción
+// devuelve la página de protección de Vercel en lugar de JSON y rompía la página de inicio con un error 500).
 async function getPublishedPosts(): Promise<Post[]> {
-  const base = process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "http://localhost:3000";
-  const res = await fetch(`${base}/api/posts?status=published&sort=createdAt&order=desc`, {
-    cache: "no-store",
-  });
-  if (!res.ok) return [];
-  return res.json();
+  try {
+    await dbConnect();
+    const posts = await PostModel.find({ status: "published" }).sort({ createdAt: -1 }).limit(100).lean();
+    return JSON.parse(JSON.stringify(posts));
+  } catch (error) {
+    console.error("No se pudieron cargar las publicaciones:", error);
+    return [];
+  }
 }
+
+export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const posts = await getPublishedPosts();
